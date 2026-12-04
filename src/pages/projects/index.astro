@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+<Base title="Projects" description="Square Online and POS setups Gridlines Info has built for UK restaurants and shops.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Projects</span>
+      <h1>Work we've done</h1>
+      <p class="lead">Square Online sites and POS setups for restaurants and small shops.</p>
+      <div class="grid grid-2 list">
+        {projects.map((p) => (
+          <a href={`/projects/${p.id}/`} class="card">
+            <span class="client">{p.data.client}</span>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.summary}</p>
+            <div class="tags meta">{p.data.services.map((s) => <span class="tag">{s}</span>)}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { margin-top: 3rem; }
+  .client { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
+  h2 { font-size: 1.6rem; }
+  .card { min-height: 280px; border-top: 6px solid var(--accent); }
+  .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+</style>

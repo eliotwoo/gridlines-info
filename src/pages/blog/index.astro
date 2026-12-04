@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Blog" description="Practical tips on Square Online, Square POS and running a small food or retail business in the UK.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Blog</span>
+      <h1>Notes on selling with Square</h1>
+      <p class="lead">Short, practical guides for restaurants and small shops.</p>
+      <div class="list">
+        {posts.map((p) => (
+          <a href={`/blog/${p.id}/`} class="item">
+            <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+            <div>
+              <h2>{p.data.title}</h2>
+              <p>{p.data.description}</p>
+              {p.data.tags.length > 0 && (
+                <div class="tags">{p.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+              )}
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { margin-top: 3rem; border-top: 1.5px solid var(--ink); }
+  .item {
+    display: grid; grid-template-columns: 140px 1fr auto; gap: 1.5rem; align-items: start;
+    padding: 2rem 0; border-bottom: 1.5px solid var(--line); text-decoration: none;
+  }
+  .item:hover h2 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .item:hover .arrow { transform: translateX(4px); }
+  time { color: var(--muted); font-size: 0.9rem; padding-top: 0.3rem; }
+  h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  p { color: var(--muted); margin: 0; }
+  .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.8rem; }
+  .arrow { font-size: 1.4rem; transition: transform 0.15s; }
+  @media (max-width: 640px) { .item { grid-template-columns: 1fr; gap: 0.5rem; } .arrow { display: none; } }
+</style>

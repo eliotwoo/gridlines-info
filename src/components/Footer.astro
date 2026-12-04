@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import { NAV, SITE } from '../site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <a href="/" class="brand"><Logo /><span>{SITE.name}</span></a>
+      <p class="small">{SITE.tagline}<br />{SITE.location}</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/policy/">Privacy policy</a>
+    </nav>
+    <div>
+      <a href={`mailto:${SITE.email}`} class="email">{SITE.email}</a>
+    </div>
+  </div>
+  <div class="container small copy">© {year} {SITE.name}. Square is a trademark of Block, Inc. Gridlines Info is an independent provider.</div>
+</footer>
+
+<style>
+  .footer { background: var(--ink); color: var(--paper); padding: 4rem 0 2rem; }
+  .footer__inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-decoration: none; margin-bottom: 1rem; }
+  .brand :global(rect) { fill: #fff; }
+  .brand :global(path) { stroke: #0d0d0d; }
+  .footer__nav { display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer__nav a { text-decoration: none; color: #c9c7c1; }
+  .footer__nav a:hover { color: var(--paper); }
+  .email { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+  .small { font-size: 0.88rem; color: #a3a19b; }
+  .copy { border-top: 1px solid #2a2a2a; margin-top: 3rem; padding-top: 1.5rem; }
+  @media (max-width: 760px) { .footer__inner { grid-template-columns: 1fr; } }
+</style>

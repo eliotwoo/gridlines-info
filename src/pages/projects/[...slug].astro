@@ -1,0 +1,29 @@
+---
+import Article from '../../layouts/Article.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const meta = [project.data.client, ...project.data.services].join('  ·  ');
+---
+<Article
+  title={project.data.title}
+  description={project.data.summary}
+  eyebrow="Project"
+  meta={meta}
+  back={{ href: '/projects/', label: 'All projects' }}
+>
+  {project.data.url && (
+    <a slot="before" href={project.data.url} class="btn btn--primary visit" target="_blank" rel="noopener">Visit the site ↗</a>
+  )}
+  <Content />
+</Article>
+
+<style>
+  .visit { margin-top: 1.5rem; }
+</style>

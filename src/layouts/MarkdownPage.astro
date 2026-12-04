@@ -1,0 +1,9 @@
+---
+// Layout for plain .md pages in src/pages/ (e.g. policy.md).
+// Add `layout: ../layouts/MarkdownPage.astro` to the page's frontmatter.
+import Article from './Article.astro';
+const { frontmatter } = Astro.props;
+---
+<Article title={frontmatter.title} description={frontmatter.description} meta={frontmatter.updated ? `Last updated: ${frontmatter.updated}` : undefined}>
+  <slot />
+</Article>

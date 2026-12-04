@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers static-assets config.
+  // Cloudflare builds with `npm run build` and serves the ./dist folder.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gridlines-info",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+<Base title="About" description="Gridlines Info is a Gloucester-based studio that sets up Square Online and Square POS for UK restaurants and small shops.">
+  <section class="section">
+    <div class="container about">
+      <div>
+        <span class="eyebrow">About</span>
+        <h1>Small team, <span class="mark">one focus:</span> Square.</h1>
+      </div>
+      <div class="prose">
+        <p class="lead">
+          Gridlines Info is based in {SITE.location}. We help restaurants and small shops across the UK get online with Square — and make sure their online shop and their till work as one system.
+        </p>
+        <p>
+          Many small businesses already use Square at the counter, but sell online through delivery apps, phone orders or a separate website. That means double work, high commission and slow cash flow. We fix that by building on Square Online, so everything lands in the same account.
+        </p>
+        <h2>How we work</h2>
+        <ul>
+          <li><strong>Square only.</strong> We know the Square ecosystem in depth, so we don't guess.</li>
+          <li><strong>Plain language.</strong> We explain things clearly — in English or Cantonese.</li>
+          <li><strong>We stay around.</strong> After launch we keep in touch through our newsletter and regular check-ins.</li>
+        </ul>
+        <p><a href={`mailto:${SITE.email}`}>Say hello at {SITE.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: start; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 1.5rem; } }
+</style>
