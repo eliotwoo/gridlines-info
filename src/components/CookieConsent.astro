@@ -1,0 +1,105 @@
+---
+// Simple Accept / Reject cookie banner.
+// Google Analytics is only loaded after the visitor clicks "Accept".
+// The choice is stored in localStorage; "Cookie settings" in the footer reopens the banner.
+import { SITE } from '../site';
+const gaId = SITE.gaId;
+---
+{gaId && (
+  <>
+    <div id="cookie-banner" class="cookie" role="dialog" aria-live="polite" aria-label="Cookie preferences" hidden>
+      <p>
+        We'd like to use Google Analytics cookies to see how people use this site, so we can improve it. They're only set if you accept.{' '}
+        <a href="/policy/#cookies">Read more</a>
+      </p>
+      <div class="cookie__actions">
+        <button type="button" class="btn btn--primary" data-consent="denied">Reject</button>
+        <button type="button" class="btn btn--primary" data-consent="granted">Accept</button>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ gaId }}>
+      (function () {
+        var KEY = 'gl-cookie-consent';
+        var banner = document.getElementById('cookie-banner');
+
+        function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+        function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+        function loadGA() {
+          if (window.__glGaLoaded) return;
+          window.__glGaLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('js', new Date());
+          gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        }
+
+        function clearGACookies() {
+          document.cookie.split(';').forEach(function (c) {
+            var name = c.split('=')[0].trim();
+            if (name.indexOf('_ga') === 0) {
+              var host = location.hostname;
+              var root = '.' + host.split('.').slice(-2).join('.');
+              [host, '.' + host, root].forEach(function (d) {
+                document.cookie = name + '=; Max-Age=0; path=/; domain=' + d;
+              });
+              document.cookie = name + '=; Max-Age=0; path=/';
+            }
+          });
+        }
+
+        function apply(v) {
+          if (v === 'granted') loadGA();
+          if (v === 'denied') clearGACookies();
+        }
+
+        var choice = read();
+        if (choice) apply(choice); else banner.hidden = false;
+
+        banner.addEventListener('click', function (e) {
+          var v = e.target && e.target.getAttribute('data-consent');
+          if (!v) return;
+          var wasGranted = read() === 'granted';
+          save(v);
+          banner.hidden = true;
+          apply(v);
+          // If they withdraw consent after GA has loaded, reload so GA stops running.
+          if (v === 'denied' && wasGranted && window.__glGaLoaded) location.reload();
+        });
+
+        document.addEventListener('click', function (e) {
+          var t = e.target && e.target.closest && e.target.closest('[data-cookie-settings]');
+          if (!t) return;
+          e.preventDefault();
+          banner.hidden = false;
+        });
+      })();
+    </script>
+  </>
+)}
+
+<style>
+  .cookie {
+    position: fixed; z-index: 100; left: 1rem; right: 1rem; bottom: 1rem;
+    max-width: 640px; margin-inline: auto;
+    background: var(--paper); color: var(--ink);
+    border: 1.5px solid var(--ink); border-radius: var(--radius);
+    box-shadow: 0 10px 0 -4px var(--accent), 0 18px 40px rgba(0,0,0,.15);
+    padding: 1.25rem 1.4rem;
+    display: flex; gap: 1.25rem; align-items: center;
+  }
+  .cookie[hidden] { display: none; }
+  .cookie p { margin: 0; font-size: 0.93rem; line-height: 1.5; }
+  .cookie a { text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .cookie__actions { display: flex; gap: 0.6rem; flex: none; }
+  .cookie .btn { padding: 0.65rem 1.2rem; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+  @media (max-width: 600px) {
+    .cookie { flex-direction: column; align-items: stretch; }
+    .cookie__actions .btn { flex: 1; justify-content: center; }
+  }
+</style>

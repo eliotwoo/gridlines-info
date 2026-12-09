@@ -6,6 +6,9 @@ export const SITE = {
     'Gridlines Info helps UK restaurants and small shops set up Square Online and connect it to Square POS — so online and in-store sales work as one.',
   email: 'hey@gridlines.info',
   location: 'Gloucester, UK',
+  // Google Analytics 4 Measurement ID, e.g. 'G-ABC123XYZ'.
+  // Leave empty to turn analytics (and the cookie banner) off.
+  gaId: '',
 };
 
 export const NAV = [

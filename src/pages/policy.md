@@ -2,7 +2,7 @@
 layout: ../layouts/MarkdownPage.astro
 title: Privacy policy
 description: How Gridlines Info handles your personal data.
-updated: 4 December 2026
+updated: 9 December 2026
 ---
 
 > **Draft — please review before publishing.** This is a starting template, not legal advice. Check it against your actual practices and UK GDPR requirements.
@@ -15,7 +15,8 @@ Gridlines Info is based in Gloucester, United Kingdom. You can contact us at [he
 
 - **When you email us:** your name, email address and anything you include in your message.
 - **If you join our newsletter:** your email address and, optionally, your business name.
-- **When you visit this site:** our hosting provider (Cloudflare) may process technical data such as your IP address to deliver and protect the site.
+- **When you visit this site:** our hosting provider (Cloudflare) may process technical data such as your IP address to deliver and protect the site. Our fonts load from Google Fonts, so Google receives your IP address when a page loads.
+- **If you accept analytics cookies:** Google Analytics collects information about how you use the site — see [Cookies](#cookies) below.
 
 ## How we use it
 
@@ -24,6 +25,22 @@ We use your details only to reply to you, provide the services you ask for, and 
 ## How long we keep it
 
 We keep enquiry emails for as long as needed to deal with your request and any follow-up work. You can unsubscribe from the newsletter at any time.
+
+## Cookies
+
+We only use cookies if you say yes. When you first visit, a banner asks whether you accept analytics cookies.
+
+- **If you click Accept:** we load Google Analytics 4, run by Google LLC. It sets cookies that help us count visitors and see which pages are popular, how people arrive at the site, and roughly where they are. We use this only to improve the site. We have turned off Google Signals and advertising features.
+- **If you click Reject:** we don't load Google Analytics and no analytics cookies are set.
+
+We store your choice in your browser (local storage, not a cookie) so we don't ask again on every page.
+
+| Cookie | Set by | Purpose | Expires |
+| --- | --- | --- | --- |
+| `_ga` | Google Analytics | Tells visitors apart | 2 years |
+| `_ga_<ID>` | Google Analytics | Keeps track of your visit | 2 years |
+
+**Change your mind at any time:** click **Cookie settings** at the bottom of any page. Google may transfer analytics data outside the UK; see [Google's privacy policy](https://policies.google.com/privacy) for how Google handles it.
 
 ## Your rights
 

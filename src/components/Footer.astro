@@ -12,6 +12,7 @@ const year = new Date().getFullYear();
     <nav class="footer__nav" aria-label="Footer">
       {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
       <a href="/policy/">Privacy policy</a>
+      {SITE.gaId && <a href="/policy/#cookies" data-cookie-settings>Cookie settings</a>}
     </nav>
     <div>
       <a href={`mailto:${SITE.email}`} class="email">{SITE.email}</a>
