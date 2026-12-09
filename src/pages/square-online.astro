@@ -20,48 +20,84 @@ const outcomes = [
   'Clear notes on what we changed, so nothing is a mystery',
 ];
 
-const packages = [
+type Package = {
+  name: string;
+  time: string;
+  price: string;
+  unit?: string;
+  popular?: boolean;
+  fit: string;
+  items: string[];
+  cta: string;
+  link?: { href: string; label: string };
+};
+
+const SUPPORT = '2 weeks of email support after we finish';
+
+const packages: Package[] = [
   {
     name: 'Tidy-up',
     time: 'Half day',
-    price: '£1,200',
-    fit: 'You have a Square Online site and a short list of things that bug you.',
+    price: '£400',
+    fit: 'Your site is live, but a handful of things keep bugging you — or your customers.',
     items: [
-      'Menu order, names and categories cleaned up',
-      'Modifiers and prices checked and fixed',
-      'Mobile layout and key buttons fixed',
+      'Menu order, item names and categories cleaned up',
+      'Modifiers, add-ons and prices checked and fixed',
+      'Mobile layout and key buttons sorted',
       'Opening hours, pickup and delivery settings checked',
       '30-minute handover call',
+      SUPPORT,
     ],
+    cta: 'Book a tidy-up',
   },
   {
     name: 'Full-day fix',
     time: 'One full day',
-    price: '£2,400',
+    price: '£700',
     popular: true,
-    fit: 'Your site works, but it feels messy and you want it done properly.',
+    fit: 'Your site works, but it feels messy. You want the whole thing done properly, in one go.',
     items: [
       'Everything in Tidy-up',
       'Homepage and page layout redesigned',
-      'Item photos tidied for a consistent look',
+      'Item photos tidied into one consistent look',
       'Online-to-POS and kitchen flow tested end to end',
-      'Basic SEO: page titles, descriptions, Google info',
-      'Team walkthrough and 2 weeks of email support',
+      'Basic SEO: page titles, descriptions and Google listing',
+      'Team walkthrough so your staff know what changed',
+      SUPPORT,
     ],
+    cta: 'Book a full day',
   },
   {
     name: 'New build & brand',
     time: 'Project',
-    price: 'From £5,000',
-    fit: 'You\'re starting from scratch or want a full rebrand.',
+    price: '£2,800',
+    unit: 'from',
+    fit: 'Starting from scratch, or ready for a full rebrand with a fresh look.',
     items: [
       'Square Online site built from the ground up',
-      'Full menu or product import',
-      'Logo and brand colours (if you need them)',
+      'Full menu or product import, with modifiers',
+      'Logo and brand colours, if you need them',
       'AI photo menu',
-      'Square POS setup and linking',
-      'Launch support for the first month',
+      'Square POS set up and linked',
+      'Launch-day support',
+      SUPPORT,
     ],
+    cta: 'Start a project',
+  },
+  {
+    name: 'Freelance',
+    time: 'Hourly',
+    price: '£49',
+    unit: '/hour',
+    fit: 'A quick change, a one-off design, or help as and when you need it.',
+    items: [
+      'Small Square Online edits and fixes',
+      'Menus, flyers and social media graphics',
+      'Pay only for the hours you use',
+      SUPPORT,
+    ],
+    cta: 'Ask for a quote',
+    link: { href: 'https://99designs.co.uk/profiles/eliotmd', label: 'See my design work on 99designs ↗' },
   },
 ];
 
@@ -142,14 +178,21 @@ const notFit = [
             {p.popular && <span class="badge">Most popular</span>}
             <span class="plan__time">{p.time}</span>
             <h3>{p.name}</h3>
-            <div class="plan__price">{p.price}</div>
+            <div class="plan__price">
+              {p.unit === 'from' && <span class="plan__unit">from </span>}
+              {p.price}
+              {p.unit && p.unit !== 'from' && <span class="plan__unit">{p.unit}</span>}
+            </div>
             <p class="plan__fit">{p.fit}</p>
             <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
-            <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(p.name + ' enquiry')}`} class:list={['btn', p.popular ? 'btn--accent' : 'btn--primary']}>Book {p.name.toLowerCase()}</a>
+            <div class="plan__actions">
+              <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(p.name + ' enquiry')}`} class:list={['btn', p.popular ? 'btn--accent' : 'btn--primary']}>{p.cta}</a>
+              {p.link && <a href={p.link.href} class="plan__link" target="_blank" rel="noopener">{p.link.label}</a>}
+            </div>
           </div>
         ))}
       </div>
-      <p class="note">All prices in GBP.</p>
+      <p class="note">All prices in GBP. Every package includes 2 weeks of email support.</p>
     </div>
   </section>
 
@@ -230,7 +273,11 @@ const notFit = [
   .outcome { display: flex; gap: 0.8rem; align-items: flex-start; border-top: 1.5px solid var(--ink); padding-top: 1rem; font-weight: 500; }
   .tick { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.85rem; }
 
-  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; align-items: stretch; }
+  .plan__unit { font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan__actions { margin-top: auto; display: flex; flex-direction: column; gap: 0.8rem; }
+  .plan__link { font-size: 0.88rem; text-align: center; color: var(--muted); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .plan__link:hover { color: var(--ink); }
+  .pricing { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2.5rem; align-items: stretch; }
   .plan { position: relative; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 2rem; display: flex; flex-direction: column; }
   .plan--popular { border: 2px solid var(--ink); box-shadow: 0 14px 0 -6px var(--accent); }
   .badge { position: absolute; top: -0.8rem; left: 2rem; background: var(--accent); color: var(--accent-ink); font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.8rem; border-radius: 999px; }
@@ -241,7 +288,8 @@ const notFit = [
   .plan ul { list-style: none; padding: 0; margin: 0 0 1.75rem; border-top: 1px solid var(--line); }
   .plan li { padding: 0.55rem 0 0.55rem 1.5rem; border-bottom: 1px solid var(--line); position: relative; font-size: 0.95rem; }
   .plan li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
-  .plan .btn { margin-top: auto; justify-content: center; }
+  .plan .btn { justify-content: center; }
+  .plan { padding: 1.75rem 1.5rem; }
   .note { font-size: 0.88rem; color: var(--muted); margin-top: 1.5rem; }
 
   .about-box { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 2rem; }
@@ -262,6 +310,7 @@ const notFit = [
   .cta { text-align: center; }
   .cta .lead { margin-inline: auto; }
 
+  @media (max-width: 1100px) { .pricing { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; } }
   @media (max-width: 900px) {
     .split { grid-template-columns: 1fr; gap: 2rem; }
     .pricing { grid-template-columns: 1fr; gap: 2rem; }
