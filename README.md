@@ -8,6 +8,7 @@ Astro site for Gridlines Info, deployed on Cloudflare. Blog posts and projects a
 |---|---|---|
 | New blog post | `src/content/blog/` | Add `my-post.md` → appears at `/blog/my-post/` |
 | New project | `src/content/projects/` | Add `my-project.md` → appears at `/projects/my-project/` |
+| New restaurant template | `src/content/templates/` | Add `my-style.md` (name, style, bestFor, colours, optional image/preview) |
 | Privacy policy | `src/pages/policy.md` | Edit the text |
 | Email, tagline, menu | `src/site.ts` | Edit the values |
 | Home / About text | `src/pages/index.astro`, `src/pages/about.astro` | Edit the text inside the HTML |

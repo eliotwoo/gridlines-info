@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../site';
+
+const entries = (await getCollection('templates', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const templates = await Promise.all(
+  entries.map(async (t) => ({ ...t, Content: (await render(t)).Content }))
+);
+
+const mail = (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+
+const customise = [
+  { title: 'Your colours & logo', text: 'We swap in your brand so it looks like your restaurant, not a template.' },
+  { title: 'Your full menu', text: 'Every dish, set meal, size and add-on — imported and checked.' },
+  { title: 'Your photos', text: 'Use your own, or we tidy them into one consistent look with our AI photo menu.' },
+  { title: 'Your ordering rules', text: 'Collection, delivery areas, prep times and opening hours set up properly.' },
+];
+
+const steps = [
+  { title: 'Pick a style', text: 'Browse the templates and choose the one closest to your restaurant.' },
+  { title: 'Email us', text: 'Tell us which template you like and a bit about your menu.' },
+  { title: 'We build it in your Square account', text: 'We set it up in your own Square Online account, with your menu and branding.' },
+  { title: 'Go live', text: 'We test real orders with you, then switch it on.' },
+];
+---
+<Base
+  title="Restaurant Templates"
+  description="Square Online website templates for Chinese and Asian restaurants and takeaways in the UK — pick a style and we build it in your Square account."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Restaurant Templates</span>
+      <h1>Website styles made for <span class="mark">Chinese &amp; Asian restaurants.</span></h1>
+      <p class="lead">
+        Browse ready-made Square Online designs for takeaways, dim sum, noodle bars and more. Pick the one you like — we build it in your own Square account with your menu, photos and branding.
+      </p>
+      <div class="hero__cta">
+        <a href="#templates" class="btn btn--primary">Browse templates ↓</a>
+        <a href={mail('Restaurant template enquiry')} class="btn btn--ghost">Ask a question</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="templates" class="section section--mist">
+    <div class="container">
+      <div class="row-head">
+        <div>
+          <span class="eyebrow">Templates</span>
+          <h2>Choose your style</h2>
+        </div>
+        <p class="count">{templates.length} styles · all mobile-friendly</p>
+      </div>
+      <div class="gallery">
+        {templates.map((t) => {
+          const [bg, accent, ink] = t.data.colours;
+          return (
+            <article class="tpl">
+              <div class="tpl__thumb">
+                {t.data.image ? (
+                  <img src={t.data.image} alt={`${t.data.name} template preview`} loading="lazy" />
+                ) : (
+                  <div class="mock" style={`--bg:${bg};--ac:${accent};--ink:${ink ?? '#111'}`} aria-hidden="true">
+                    <div class="mock__bar"><i></i><i></i><i></i></div>
+                    <div class="mock__nav"><b></b><span></span><span></span><span class="pill"></span></div>
+                    <div class="mock__hero">
+                      <div class="mock__title"></div>
+                      <div class="mock__line"></div>
+                      <div class="mock__btn"></div>
+                    </div>
+                    <div class="mock__grid"><span></span><span></span><span></span></div>
+                  </div>
+                )}
+              </div>
+              <div class="tpl__body">
+                <span class="tpl__style">{t.data.style}</span>
+                <h3>{t.data.name}</h3>
+                <div class="tpl__desc"><t.Content /></div>
+                <p class="tpl__fit"><strong>Best for:</strong> {t.data.bestFor}</p>
+                <div class="swatches" aria-label="Colour palette">
+                  {t.data.colours.map((c) => <span style={`background:${c}`} title={c}></span>)}
+                </div>
+                <div class="tpl__actions">
+                  <a href={mail(`Template: ${t.data.name}`)} class="btn btn--primary">I like this one</a>
+                  {t.data.preview && <a href={t.data.preview} class="btn btn--ghost" target="_blank" rel="noopener">Preview ↗</a>}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Customise -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Made yours</span>
+      <h2>A starting point, not a copy-paste</h2>
+      <p class="lead">Every template is rebuilt for your restaurant. Here's what we change.</p>
+      <div class="grid grid-2 custom">
+        {customise.map((c, i) => (
+          <div class="custom__item">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{c.title}</h3><p>{c.text}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section--ink">
+    <div class="container">
+      <span class="eyebrow">How it works</span>
+      <h2>From template to taking orders</h2>
+      <div class="grid steps">
+        {steps.map((s, i) => (
+          <div class="step">
+            <span class="step__n">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="why">
+        Why we build it for you: Square Online sites can't be copied from one Square account to another, so every template is set up by hand in your account — done properly, first time.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="section cta">
+    <div class="container">
+      <h2>Found a style you like?</h2>
+      <p class="lead">Email us the template name and your restaurant's name. We'll reply within one working day — in English or Cantonese.</p>
+      <a href={mail('Restaurant template enquiry')} class="btn btn--accent">{SITE.email}</a>
+      <p class="small">Templates are free to browse. Setup starts from our <a href="/square-online/#pricing">Tidy-up package</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: clamp(5rem, 11vw, 8rem) 0 clamp(3.5rem, 8vw, 6rem); }
+  .hero .container > * { max-width: 860px; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+  .row-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .count { color: var(--muted); margin: 0; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .tpl { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
+  .tpl:hover { border-color: var(--ink); transform: translateY(-3px); }
+  .tpl__thumb { aspect-ratio: 4 / 3; background: var(--mist); border-bottom: 1.5px solid var(--line); overflow: hidden; }
+  .tpl__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .tpl__body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+  .tpl__style { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .tpl h3 { font-size: 1.35rem; margin: 0.3rem 0 0.5rem; }
+  .tpl__desc :global(p) { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.8rem; }
+  .tpl__fit { font-size: 0.9rem; margin: 0 0 1rem; }
+  .swatches { display: flex; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .swatches span { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); }
+  .tpl__actions { margin-top: auto; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .tpl__actions .btn { padding: 0.7rem 1.1rem; font-size: 0.95rem; }
+
+  /* CSS mock-up used until a real screenshot is added */
+  .mock { height: 100%; background: var(--bg); padding: 0 0 1rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .mock__bar { display: flex; gap: 5px; padding: 8px 10px; background: rgba(0,0,0,.08); }
+  .mock__bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,.25); }
+  .mock__nav { display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+  .mock__nav b { width: 22px; height: 22px; border-radius: 6px; background: var(--ac); margin-right: auto; }
+  .mock__nav span { width: 26px; height: 5px; border-radius: 3px; background: var(--ink); opacity: .35; }
+  .mock__nav .pill { width: 38px; height: 14px; border-radius: 7px; background: var(--ac); opacity: 1; }
+  .mock__hero { margin: 0 14px; padding: 18px 16px; border-radius: 10px; background: color-mix(in srgb, var(--ac) 16%, var(--bg)); display: flex; flex-direction: column; gap: 8px; }
+  .mock__title { width: 70%; height: 12px; border-radius: 4px; background: var(--ink); }
+  .mock__line { width: 50%; height: 6px; border-radius: 3px; background: var(--ink); opacity: .35; }
+  .mock__btn { width: 64px; height: 18px; border-radius: 9px; background: var(--ac); margin-top: 4px; }
+  .mock__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 14px; flex: 1; }
+  .mock__grid span { border-radius: 8px; background: color-mix(in srgb, var(--ink) 12%, var(--bg)); }
+
+  .custom { margin-top: 2.5rem; }
+  .custom__item { display: flex; gap: 1rem; border-top: 1.5px solid var(--ink); padding-top: 1.25rem; }
+  .custom__item p { color: var(--muted); margin: 0; }
+  .num { font-family: var(--font-display); font-weight: 700; color: var(--accent); font-size: 1.1rem; }
+
+  .steps { grid-template-columns: repeat(4, 1fr); margin-top: 2.5rem; }
+  .step { border-top: 2px solid #333; padding-top: 1.25rem; }
+  .step p { color: #c9c7c1; margin: 0; }
+  .step__n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 1rem; }
+  .why { margin: 2.5rem 0 0; color: #a3a19b; font-size: 0.92rem; max-width: 46rem; }
+
+  .cta { text-align: center; }
+  .cta .lead { margin-inline: auto; }
+  .small { font-size: 0.9rem; color: var(--muted); margin-top: 1.25rem; }
+  .small a { text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  @media (max-width: 1000px) { .gallery { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .gallery, .steps { grid-template-columns: 1fr; } }
+</style>

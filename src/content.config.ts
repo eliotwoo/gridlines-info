@@ -28,4 +28,19 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+// Restaurant templates: add a .md file to src/content/templates/
+const templates = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/templates' }),
+  schema: z.object({
+    name: z.string(),
+    style: z.string(), // short style label, e.g. "Bold & modern"
+    bestFor: z.string(), // e.g. "Noodle bars, quick takeaway"
+    colours: z.array(z.string()).min(2).max(3), // hex: [background, accent, text]
+    image: z.string().optional(), // e.g. /images/templates/dim-sum.jpg
+    preview: z.string().url().optional(), // live demo link
+    order: z.number().default(99),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, projects, templates };

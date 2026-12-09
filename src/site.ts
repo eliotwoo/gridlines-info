@@ -11,6 +11,7 @@ export const SITE = {
 export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/square-online/', label: 'Square Online' },
+  { href: '/restaurant-templates/', label: 'Templates' },
   { href: '/projects/', label: 'Projects' },
   { href: '/blog/', label: 'Blog' },
   { href: '/about/', label: 'About' },
