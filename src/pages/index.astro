@@ -124,6 +124,14 @@ const steps = [
         <p class="lead">Tell us a bit about your business. We reply within one working day — in English or Cantonese.</p>
       </div>
       <div class="contact__box">
+        <div class="person">
+          <img src="/images/eliot.jpg" alt="Eliot, founder of Gridlines Info" width="88" height="88" loading="lazy" />
+          <div>
+            <strong>Eliot</strong>
+            <span>Founder, Gridlines Info</span>
+            <span>You'll talk to me directly.</span>
+          </div>
+        </div>
         <a href={`mailto:${SITE.email}?subject=Square%20setup%20enquiry`} class="btn btn--accent big">{SITE.email}</a>
         <p class="small">Or join our newsletter for monthly Square tips — just email us with “Subscribe”.</p>
       </div>
@@ -157,6 +165,11 @@ const steps = [
   .row-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
   .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
   .contact__box { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 2rem; }
+  .person { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1.5px solid var(--line); }
+  .person img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); flex: none; }
+  .person div { display: flex; flex-direction: column; line-height: 1.35; }
+  .person strong { font-family: var(--font-display); font-size: 1.2rem; }
+  .person span { color: var(--muted); font-size: 0.92rem; }
   .big { font-size: 1.15rem; width: 100%; justify-content: center; }
   .small { font-size: 0.9rem; color: var(--muted); margin: 1rem 0 0; }
   @media (max-width: 860px) {
