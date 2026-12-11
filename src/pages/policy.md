@@ -9,7 +9,7 @@ updated: 9 December 2026
 
 ## Who we are
 
-Gridlines Info is based in Gloucester, United Kingdom. You can contact us at [hey@gridlines.info](mailto:hey@gridlines.info).
+Gridlines Info is a trading name of Chun Yip Cheung, a sole trader based at Sandhurst Lane, Gloucester, GL2 9NG, United Kingdom. Chun Yip Cheung is the data controller for this site. You can contact us at [hey@gridlines.info](mailto:hey@gridlines.info).
 
 ## What we collect
 
