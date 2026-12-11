@@ -8,7 +8,7 @@ export const SITE = {
   location: 'Gloucester, UK',
   // Google Analytics 4 Measurement ID, e.g. 'G-ABC123XYZ'.
   // Leave empty to turn analytics (and the cookie banner) off.
-  gaId: '',
+  gaId: 'G-DRRZH744T5',
 };
 
 export const NAV = [
