@@ -27,8 +27,8 @@ const steps = [
 <Base>
   <!-- Hero -->
   <section class="hero">
-    <div class="container hero__inner">
-      <span class="eyebrow">Square Online · Square POS · {SITE.location}</span>
+    <div class="container">
+      <span class="eyebrow">Square Online &amp; POS · {SITE.location}</span>
       <h1>Your till and your online shop, <span class="mark">working as one.</span></h1>
       <p class="lead">
         We help UK restaurants and small shops set up Square Online and connect it to Square POS — so orders, stock and payments all land in one place, and cash comes in faster.
@@ -38,7 +38,6 @@ const steps = [
         <a href="#services" class="btn btn--ghost">See services</a>
       </div>
     </div>
-    <div class="hero__grid" aria-hidden="true"></div>
   </section>
 
   <!-- Services -->
@@ -140,18 +139,6 @@ const steps = [
 </Base>
 
 <style>
-  .hero { position: relative; overflow: hidden; padding: clamp(5rem, 12vw, 9rem) 0 clamp(4rem, 9vw, 7rem); }
-  .hero__inner { position: relative; z-index: 1; max-width: 900px; margin-left: max(1.25rem, calc((100% - var(--max)) / 2)); }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
-  .hero__grid {
-    position: absolute; inset: 0; z-index: 0;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at 85% 30%, #000 0%, transparent 60%);
-    -webkit-mask-image: radial-gradient(ellipse at 85% 30%, #000 0%, transparent 60%);
-  }
   .services { margin-top: 2.5rem; }
   .num { font-family: var(--font-display); font-weight: 700; color: var(--accent); margin-bottom: 0.8rem; }
   .why { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
