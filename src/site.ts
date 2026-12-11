@@ -5,7 +5,7 @@ export const SITE = {
   description:
     'Gridlines Info helps UK restaurants and small shops set up Square Online and connect it to Square POS — so online and in-store sales work as one.',
   email: 'hey@gridlines.info',
-  location: 'Gloucester, UK',
+  location: 'Gloucestershire, UK',
   // Sole-trader details shown in the footer (UK legal requirement).
   owner: 'Chun Yip Cheung',
   address: 'Sandhurst Lane, Gloucester, GL2 9NG, United Kingdom',
