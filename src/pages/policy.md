@@ -2,10 +2,8 @@
 layout: ../layouts/MarkdownPage.astro
 title: Privacy policy
 description: How Gridlines Info handles your personal data.
-updated: 9 December 2026
+updated: 11 December 2026
 ---
-
-> **Draft — please review before publishing.** This is a starting template, not legal advice. Check it against your actual practices and UK GDPR requirements.
 
 ## Who we are
 
