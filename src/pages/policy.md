@@ -15,7 +15,7 @@ Gridlines Info is based in Gloucester, United Kingdom. You can contact us at [he
 
 - **When you email us:** your name, email address and anything you include in your message.
 - **If you join our newsletter:** your email address and, optionally, your business name.
-- **When you visit this site:** our hosting provider (Cloudflare) may process technical data such as your IP address to deliver and protect the site. Our fonts load from Google Fonts, so Google receives your IP address when a page loads.
+- **When you visit this site:** our hosting provider (Cloudflare) may process technical data such as your IP address to deliver and protect the site. Our fonts are hosted on this site, so no font requests go to Google.
 - **If you accept analytics cookies:** Google Analytics collects information about how you use the site — see [Cookies](#cookies) below.
 
 ## How we use it
